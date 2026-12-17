@@ -19,7 +19,7 @@ jobs:
       - name: Install LuaJIT and luacheck
         run: |
           sudo apt-get update
-          sudo apt-get install -y luajit luacheck
+          sudo apt-get install -y luajit lua-check
 
       - name: Check Lua bytecode and luacheck
         run: |
