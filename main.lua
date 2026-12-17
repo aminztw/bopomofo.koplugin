@@ -109,6 +109,15 @@ if ok_menu and type(menu_kb) == "table" and menu_kb[1] and menu_kb[1].sub_item_t
         for _, item in ipairs(items) do
             if item.text == old_text then
                 item.text = new_text
+            elseif type(item.text_func) == "function" then
+                local orig_text_func = item.text_func
+                item.text_func = function(...)
+                    local text = orig_text_func(...)
+                    if type(text) == "string" and text:sub(1, #old_text) == old_text then
+                        return new_text .. text:sub(#old_text + 1)
+                    end
+                    return text
+                end
             end
         end
         return items
@@ -176,7 +185,21 @@ function VirtualKeyboard:init()
     self.max_layer = keyboard.max_layer
     self:initLayer(self.keyboard_layer)
     self.tap_interval_override = time.ms(G_reader_settings:readSetting("ges_tap_interval_on_keyboard_ms", 0))
-    self:registerKeyEvents()
+    if self.registerKeyEvents then
+        self:registerKeyEvents()
+    else
+        if Device:hasKeys() then
+            self.key_events.Close = { { "Back" } }
+        end
+        if Device:hasDPad() and Device:hasKeyboard()
+                and self.extra_key_events and self._isTextKeyWithoutModifier then
+            for k, seq in pairs(self.extra_key_events) do
+                if self:_isTextKeyWithoutModifier(seq) then
+                    self.key_events[k] = nil
+                end
+            end
+        end
+    end
     if keyboard.wrapInputBox then
         self.uwrap_func = keyboard.wrapInputBox(self.inputbox) or self.uwrap_func
     end

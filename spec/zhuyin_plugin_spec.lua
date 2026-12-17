@@ -144,6 +144,25 @@ describe("Zhuyin standalone plugin", function()
             assert.is_not_nil(keyboard.other_keys)
             inputbox:onCloseWidget()
         end)
+
+        it("supports older KOReader releases without VirtualKeyboard:registerKeyEvents", function()
+            settings:saveSetting("keyboard_layout", layout)
+            settings:saveSetting("keyboard_remember_layout", true)
+            local orig_register = VirtualKeyboard.registerKeyEvents
+            VirtualKeyboard.registerKeyEvents = nil
+            local inputbox
+            local ok, err = pcall(function()
+                inputbox = InputText:new{}
+                assert.is_not_nil(inputbox.keyboard.composition)
+                for _, symbol in ipairs{ "ㄋ", "ㄧ", "ˇ", "\n" } do
+                    press(inputbox.keyboard, symbol)
+                end
+                assert.equals("你", inputbox:getText())
+            end)
+            if inputbox then inputbox:onCloseWidget() end
+            VirtualKeyboard.registerKeyEvents = orig_register
+            assert.is_true(ok, tostring(err))
+        end)
     end)
 
     describe("virtual keyboard and composition behavior", function()
