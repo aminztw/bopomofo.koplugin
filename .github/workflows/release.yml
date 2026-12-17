@@ -1,0 +1,88 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package zhuyin.koplugin.zip
+        run: |
+          rm -rf dist
+          mkdir -p dist/zhuyin.koplugin
+          cp -R \
+            _meta.lua \
+            main.lua \
+            zh_TW_keyboard.lua \
+            zhuyin_composition.lua \
+            zhuyin_dictionary.lua \
+            zhuyin_dictionary.sqlite3 \
+            zhuyin_history.lua \
+            zhuyin_l10n.lua \
+            LICENSE \
+            ZHUYIN_DICTIONARY_CREDITS.md \
+            licenses \
+            dist/zhuyin.koplugin/
+
+          (
+            cd dist
+            zip -r zhuyin.koplugin.zip zhuyin.koplugin
+            sha256sum zhuyin.koplugin.zip > zhuyin.koplugin.zip.sha256
+          )
+
+          unzip -l dist/zhuyin.koplugin.zip
+          unzip -l dist/zhuyin.koplugin.zip | grep -q 'zhuyin.koplugin/main.lua'
+          unzip -l dist/zhuyin.koplugin.zip | grep -q 'zhuyin.koplugin/_meta.lua'
+          unzip -l dist/zhuyin.koplugin.zip | grep -q 'zhuyin.koplugin/zhuyin_dictionary.sqlite3'
+          if unzip -l dist/zhuyin.koplugin.zip | grep -qE 'zhuyin\.koplugin/(spec/|tools/|\.git/|.*\._)'; then
+            echo "Unexpected development or metadata files found in zip"
+            exit 1
+          fi
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zhuyin.koplugin
+          path: |
+            dist/zhuyin.koplugin.zip
+            dist/zhuyin.koplugin.zip.sha256
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          NOTES=$(cat <<'EOF'
+          ## 注音鍵盤外掛（Zhuyin Virtual Keyboard Plugin）
+
+          ### 安裝方式 / Installation
+          1. 下載下方 **`zhuyin.koplugin.zip`** 並解壓縮。
+          2. 將整個 `zhuyin.koplugin/` 資料夾複製到設備的 KOReader `plugins/` 目錄：
+             - **Kindle**：`koreader/plugins/zhuyin.koplugin/`
+             - **Kobo**：`.adds/koreader/plugins/zhuyin.koplugin/`
+             - **Android**：`/sdcard/koreader/plugins/zhuyin.koplugin/`
+          3. 重新啟動 KOReader，於 **⚙ 設定 → 螢幕 → 虛擬鍵盤 → 鍵盤配置** 勾選 **中文（注音） (ㄅ)**（長按可設為預設鍵盤）。
+
+          ---
+
+          Download **`zhuyin.koplugin.zip`**, extract `zhuyin.koplugin/` into your KOReader `plugins/` folder, restart KOReader, and enable **中文（注音） (ㄅ)** under **Settings → Screen → Virtual keyboard → Keyboard layouts**.
+          EOF
+          )
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" dist/zhuyin.koplugin.zip dist/zhuyin.koplugin.zip.sha256 --clobber
+          else
+            gh release create "${TAG}" dist/zhuyin.koplugin.zip dist/zhuyin.koplugin.zip.sha256 \
+              --title "${TAG}" \
+              --notes "${NOTES}"
+          fi
