@@ -46,7 +46,7 @@ Standalone Traditional Chinese Zhuyin (Bopomofo) virtual keyboard plugin for KOR
 
 ## 詞庫來源與授權 / Dictionary Credits & Licenses
 
-- 本外掛採用 GPLv3 授權（見 [LICENSE](LICENSE)）。
+- 本外掛採用 AGPLv3 授權（見 [LICENSE](LICENSE)）。
 - 離線注音詞庫源自 [openvanilla/McBopomofo](https://github.com/openvanilla/McBopomofo)（`3.1.1`）、libtabe 與 [OpenCC](https://github.com/BYVoid/OpenCC)（`1.1.9`），詳細說明與授權文件見 [ZHUYIN_DICTIONARY_CREDITS.md](ZHUYIN_DICTIONARY_CREDITS.md) 與 [licenses/](licenses/)。
 - 如需重新產生 `zhuyin_dictionary.sqlite3`，可執行：
 
