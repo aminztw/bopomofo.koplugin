@@ -344,4 +344,15 @@ function VirtualKeyboard:onSwitchingKeyboardLayout()
     return orig_onSwitchingKeyboardLayout(self)
 end
 
+local ok_inputtext, InputText = pcall(require, "ui/widget/inputtext")
+if ok_inputtext and type(InputText) == "table" and InputText.initKeyboard then
+    local orig_init_keyboard = InputText.initKeyboard
+    function InputText:initKeyboard()
+        if self.keyboard and self.keyboard.detachComposition then
+            self.keyboard:detachComposition()
+        end
+        return orig_init_keyboard(self)
+    end
+end
+
 return ZhuyinPlugin

@@ -1,0 +1,29 @@
+name: Lint
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Install LuaJIT and luacheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y luajit luacheck
+
+      - name: Check Lua bytecode and luacheck
+        run: |
+          find . -maxdepth 2 -name '*.lua' -print0 | while IFS= read -r -d '' file; do
+            luajit -bl "${file}" >/dev/null
+          done
+          luacheck .
