@@ -1,4 +1,4 @@
-# koreader-zhuyin.koplugin
+# zhuyin.koplugin
 
 繁體中文注音（Bopomofo）KOReader 虛擬鍵盤外掛，提供離線詞庫、聲調篩選、選字記憶與繁／簡體即時切換。
 
@@ -17,7 +17,7 @@ Standalone Traditional Chinese Zhuyin (Bopomofo) virtual keyboard plugin for KOR
 
 ## 安裝方式 / Installation
 
-1. 前往 [Releases 最新版本](https://github.com/aminztw/koreader-zhuyin.koplugin/releases/latest) 下載 **`zhuyin.koplugin.zip`** 並解壓縮（會直接解出 `zhuyin.koplugin/` 資料夾；開發者也可用 `git clone` 取得原始碼）。
+1. 前往 [Releases 最新版本](https://github.com/aminztw/zhuyin.koplugin/releases/latest) 下載 **`zhuyin.koplugin.zip`** 並解壓縮（會直接解出 `zhuyin.koplugin/` 資料夾；開發者也可用 `git clone` 取得原始碼）。
 2. 將整個 `zhuyin.koplugin/` 資料夾複製到設備的 KOReader `plugins/` 目錄：
    - **Kindle**：`koreader/plugins/zhuyin.koplugin/`
    - **Kobo**：`.adds/koreader/plugins/zhuyin.koplugin/`
