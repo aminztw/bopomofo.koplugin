@@ -1,8 +1,8 @@
 # bopomofo.koplugin
 
-繁體中文注音（Bopomofo）KOReader 虛擬鍵盤外掛，提供離線詞庫、聲調篩選、選字記憶與繁／簡體即時切換。
+專為電子紙打造的高效率離線注音（Bopomofo）KOReader 虛擬鍵盤外掛——內建 17 萬筆台灣常用詞庫、免連網，在低記憶體的舊款閱讀器上也能流暢輸入；打字時只局部更新候選列以減少閃爍，並支援同位修正、漸進選字、智慧空白鍵、上滑數字標點、持久化選字記憶與繁／簡體即時切換。
 
-Standalone Traditional Chinese Bopomofo (Zhuyin) virtual keyboard plugin for KOReader, featuring an offline phrase dictionary, tone filtering, choice history, and in-place Traditional/Simplified switching.
+Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KOReader — bundled with 170K+ Taiwanese phrases for instant offline lookup even on low-memory e-readers, with partial candidate-bar updates to minimize screen flashes, in-syllable typo correction, progressive prefix commit, smart Space, swipe digits/punctuation, persistent choice history, and live Traditional/Simplified switching.
 
 [繁體中文](#繁體中文) · [English](#english) · [Releases](https://github.com/aminztw/bopomofo.koplugin/releases/latest)
 
@@ -43,6 +43,7 @@ Standalone Traditional Chinese Bopomofo (Zhuyin) virtual keyboard plugin for KOR
 - **展開更多候選字**：點選候選列右側的 **⌄** 可展開多列候選詞並翻頁。
 - **選字記憶**：會優先把你上次選擇的詞排到第一列第一個；可在 **虛擬鍵盤 → 特定鍵盤配置設定 → 中文（注音） (zh_TW_bopomofo)** 開關或清除紀錄。
 - **密碼與數字欄位**：會自動切回英文／數字鍵盤，不影響登入與數值輸入。
+- **電子紙加速小技巧**：在 KOReader **設定 → 螢幕 → 虛擬鍵盤** 關閉「**按鍵閃爍**」，打字跟手度會再更流暢。
 
 ### 停用或移除
 
@@ -83,6 +84,7 @@ Standalone Traditional Chinese Bopomofo (Zhuyin) virtual keyboard plugin for KOR
 - **Expand candidates**: Tap **⌄** on the candidate strip to expand up to 5 rows with pagination.
 - **Choice history**: Previously chosen candidates are prioritized in the first row. Toggle or clear history under **Virtual keyboard → Layout-specific keyboard settings → 中文（注音） (zh_TW_bopomofo)**.
 - **Password & numeric fields**: Automatically fall back to the standard English/numeric keyboard.
+- **E-ink speed tip**: Turn off **Flash keyboard** under KOReader **Settings → Screen → Virtual keyboard** for noticeably snappier typing on e-ink devices.
 
 ### Disabling or Uninstalling
 
