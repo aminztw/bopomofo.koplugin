@@ -159,6 +159,10 @@ describe("Bopomofo standalone plugin", function()
             assert.are.equal("悠游卡", real_dictionary.lookup("ㄧㄡˉㄧㄡˊㄎㄚˇ", 1, 0, true)[1])
             assert.are.same({ "台灣", "臺灣" }, real_dictionary.lookup("ㄊㄞˊㄨㄢˉ", 2, 0))
             assert.are.same({ "台湾", "台湾人" }, real_dictionary.lookup("ㄊㄞˊㄨㄢˉ", 2, 0, true))
+            assert.is_true(real_dictionary.hasExact("ㄕˉ"))
+            assert.is_false(real_dictionary.hasExact("ㄋㄧˉ"))
+            assert.is_false(real_dictionary.hasExact("ㄖㄣˉ"))
+            assert.are.same({ "你好" }, real_dictionary.lookup("ㄋㄧˇㄏㄠˇ", 9, 0, false, true))
         end)
 
         it("cleans up composition state when switching between Zhuyin and English layouts", function()
@@ -499,21 +503,122 @@ describe("Bopomofo standalone plugin", function()
             assert.equals("", inputbox:getText())
         end)
 
-        it("uses space for first tone and confirms with enter or punctuation", function()
+        it("uses smart space for first tone and commits on second space, toned, no-first-tone, enter, or punctuation", function()
             inputbox = InputText:new{}
             local keyboard = inputbox.keyboard
             for _, symbol in ipairs{ "ㄋ", "ㄧ", "ˇ", "ㄏ", "ㄠ", "ˇ", "\n" } do
                 press(keyboard, symbol)
             end
             assert.equals("你好", inputbox:getText())
-            for _, symbol in ipairs{ " ", "ㄕ", " ", " " } do press(keyboard, symbol) end
-            assert.same({ "ㄕ", "ˉ" }, keyboard.composition.parts)
+
+            press(keyboard, " ")
             assert.equals("你好 ", inputbox:getText())
-            press(keyboard, "，")
-            assert.equals("你好 詩，", inputbox:getText())
+
+            press(keyboard, "ㄕ")
+            press(keyboard, " ")
+            assert.same({ "ㄕ", "ˉ" }, keyboard.composition.parts)
+            press(keyboard, " ")
+            assert.equals("你好 詩", inputbox:getText())
+
+            for _, symbol in ipairs{ "ㄋ", "ㄧ", "ˇ", " " } do press(keyboard, symbol) end
+            assert.equals("你好 詩你", inputbox:getText())
+
+            press(keyboard, "ㄅ")
+            press(keyboard, " ")
+            assert.equals("你好 詩你吧", inputbox:getText())
+
+            for _, symbol in ipairs{ "ㄕ", " ", "，" } do press(keyboard, symbol) end
+            assert.equals("你好 詩你吧詩，", inputbox:getText())
+
             press(keyboard, "ㄕ")
             press(keyboard, "。")
             assert.same({ "ㄕ" }, keyboard.composition.parts)
+        end)
+
+        it("supports Row 1 north-swipe digits and swipe punctuation", function()
+            inputbox = InputText:new{}
+            local keyboard = inputbox.keyboard
+            local expected_digits = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-" }
+            for col, digit in ipairs(expected_digits) do
+                local key = keyboard.layout[2][col]
+                assert.is_nil(key.alt_label)
+                assert.equals(digit, key.key_chars.north)
+                key:swipe_callback({ direction = "north" })
+            end
+            local comma = keyboard.layout[3][11]
+            local period = keyboard.layout[4][11]
+            assert.is_nil(comma.alt_label)
+            assert.is_nil(period.alt_label)
+            comma:swipe_callback({ direction = "north" })
+            comma:swipe_callback({ direction = "east" })
+            comma:swipe_callback({ direction = "southwest" })
+            period:swipe_callback({ direction = "north" })
+            assert.equals("1234567890-！「」？", inputbox:getText())
+        end)
+
+        it("corrects same-slot typos and splits toneless multi-syllable input", function()
+            inputbox = InputText:new{}
+            local keyboard = inputbox.keyboard
+            local composition = keyboard.composition
+
+            press(keyboard, "ㄅ")
+            press(keyboard, "ㄆ")
+            assert.same({ "ㄆ" }, composition.parts)
+            press(keyboard, "ㄧ")
+            press(keyboard, "ㄨ")
+            assert.same({ "ㄆ", "ㄨ" }, composition.parts)
+            press(keyboard, "ㄚ")
+            press(keyboard, "ㄞ")
+            assert.same({ "ㄆ", "ㄨ", "ㄞ" }, composition.parts)
+            press(keyboard, "ˇ")
+            press(keyboard, "ˋ")
+            assert.same({ "ㄆ", "ㄨ", "ㄞ", "ˋ" }, composition.parts)
+            press(keyboard, "")
+            assert.same({ "ㄆ", "ㄨ", "ㄞ" }, composition.parts)
+            composition:reset(true)
+
+            for _, symbol in ipairs{ "ㄗ", "ㄌ", "ㄧ", "ㄠ", "ˋ", "ㄐ", "ㄧ", "ㄚ", "ˊ" } do
+                press(keyboard, symbol)
+            end
+            assert.equals(3, #composition.syllables)
+            assert.same({ "ㄗ", "ㄌ", "ㄧ", "ㄠ", "ˋ", "ㄐ", "ㄧ", "ㄚ", "ˊ" }, composition.parts)
+            composition:reset(true)
+
+            for _, symbol in ipairs{ "ㄉ", "ㄚ", "ㄐ", "ㄧ", "ㄚ" } do press(keyboard, symbol) end
+            assert.equals(2, #composition.syllables)
+            assert.equals("ㄉㄚ", composition.syllables[1].init .. composition.syllables[1].fin)
+            assert.equals("ㄐㄧㄚ", composition.syllables[2].init .. composition.syllables[2].med .. composition.syllables[2].fin)
+            composition:reset(true)
+
+            for _, symbol in ipairs{ "ㄐ", "ㄧ", "ㄝ", "ㄩ", "ㄣ" } do press(keyboard, symbol) end
+            assert.equals(2, #composition.syllables)
+            composition:reset(true)
+
+            for _, symbol in ipairs{ "ㄋ", "ㄩ", "ㄦ" } do press(keyboard, symbol) end
+            assert.equals(2, #composition.syllables)
+            assert.equals("ㄦ", composition.syllables[2].fin)
+            composition:reset(true)
+
+            press(keyboard, "ㄕ")
+            press(keyboard, "ㄕ")
+            assert.equals(2, #composition.syllables)
+        end)
+
+        it("commits multi-syllable prefixes progressively without dropping remaining syllables", function()
+            inputbox = InputText:new{}
+            local keyboard = inputbox.keyboard
+            for _, symbol in ipairs{ "ㄋ", "ㄧ", "ˇ", "ㄏ", "ㄠ", "ˇ", "ㄅ" } do
+                press(keyboard, symbol)
+            end
+            assert.equals(3, #keyboard.composition.syllables)
+            assert.equals("你好", keyboard.composition.candidates[1])
+            press(keyboard, "你好")
+            assert.equals("你好", inputbox:getText())
+            assert.same({ "ㄅ" }, keyboard.composition.parts)
+            assert.equals("吧", keyboard.composition.candidates[1])
+            press(keyboard, "吧")
+            assert.equals("你好吧", inputbox:getText())
+            assert.same({}, keyboard.composition.parts)
         end)
 
         it("retains composition on explicit hide and clears it on cursor or layer changes", function()

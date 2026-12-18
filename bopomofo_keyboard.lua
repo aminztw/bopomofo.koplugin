@@ -14,6 +14,29 @@ local symbols = {
     { "，", "。", "：", "；", "《", "》", "〈", "〉", "【", "】" },
     { "@", "#", "$", "%", "&", "*", "+", ":", "=", "/", "_" },
 }
+local row1_digits = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-" }
+local comma_key = {
+    "，",
+    north = "！",
+    northwest = "、",
+    northeast = "：",
+    west = "；",
+    east = "「",
+    south = ",",
+    southwest = "」",
+    southeast = "…",
+}
+local period_key = {
+    "。",
+    north = "？",
+    northwest = "（",
+    northeast = "）",
+    west = "《",
+    east = "》",
+    south = ".",
+    southwest = "『",
+    southeast = "』",
+}
 local keys = {}
 local phonetic_keys = {}
 for i, row in ipairs(rows) do
@@ -21,13 +44,14 @@ for i, row in ipairs(rows) do
     for j, zhuyin in ipairs(row) do
         local letter = latin[i]:sub(j, j)
         local symbol = symbols[i][j]
-        keys[i][j] = { zhuyin, zhuyin, symbol, symbol, letter:upper(), letter, symbol, symbol }
+        local zhuyin_key = i == 1 and { zhuyin, north = row1_digits[j] } or zhuyin
+        keys[i][j] = { zhuyin_key, zhuyin_key, symbol, symbol, letter:upper(), letter, symbol, symbol }
         phonetic_keys[zhuyin] = true
     end
 end
 
-keys[2][11] = { "，", "，", width = 1 } -- unscaled_size_check: ignore
-keys[3][11] = { "。", "。", width = 1 } -- unscaled_size_check: ignore
+keys[2][11] = { comma_key, comma_key, width = 1 } -- unscaled_size_check: ignore
+keys[3][11] = { period_key, period_key, width = 1 } -- unscaled_size_check: ignore
 keys[4][11] = { label = "", width = 1 } -- unscaled_size_check: ignore
 
 keys[5] = {

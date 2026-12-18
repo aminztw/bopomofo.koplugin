@@ -36,7 +36,9 @@ Standalone Traditional Chinese Bopomofo (Zhuyin) virtual keyboard plugin for KOR
 
 ### 使用說明
 
-- **一聲／空白鍵**：尚未結束輸入注音時，空白鍵會變成「一聲（ˉ）」，再按一次空白鍵或直接點候選字／標點／換行即可送出。
+- **一聲／智慧空白鍵**：輸入未標聲調且存在一聲讀音的注音時，空白鍵會變成「一聲（ˉ）」；已有聲調或無一聲讀音時，按空白鍵直接送出首選字，也能用換行或標點送出。
+- **上滑數字與常用標點**：第一排注音鍵上滑可直接輸入數字 `1–0` 與 `-`；右側 `，` 與 `。` 鍵支援上滑與多方向滑動輸入 `！`、`？`、`、`、`：`、`；`、`「`、`」`、`『`、`』`、`（`、`）`、`《`、`》`、`…`。
+- **同位修正與漸進選字**：同一音節內輸入聲母／介音／韻母／聲調打錯可直接改按正確符號覆寫；連打多音節時可先選前段詞彙，剩餘音節會保留在組字區接續選字。
 - **繁／簡切換**：左下角 **繁**／**简** 按鍵可即時切換候選字繁簡輸出，並自動記住設定。
 - **展開更多候選字**：點選候選列右側的 **⌄** 可展開多列候選詞並翻頁。
 - **選字記憶**：會優先把你上次選擇的詞排到第一列第一個；可在 **虛擬鍵盤 → 特定鍵盤配置設定 → 中文（注音） (zh_TW_bopomofo)** 開關或清除紀錄。
@@ -74,7 +76,9 @@ Standalone Traditional Chinese Bopomofo (Zhuyin) virtual keyboard plugin for KOR
 
 ### Usage
 
-- **Space / First tone**: While composing Bopomofo (Zhuyin) symbols, the space bar acts as the 1st tone mark (`ˉ`). Press Enter, a candidate, or punctuation to commit.
+- **Smart Space / First tone**: While composing an untoned syllable with 1st-tone candidates, Space marks the 1st tone (`ˉ`); when already toned or when no 1st-tone reading exists, Space commits the top candidate directly.
+- **Swipe digits & punctuation**: Swipe up on Row 1 keys for `1–0` and `-`; swipe on `，` and `。` for common fullwidth punctuation (`！`, `？`, `、`, `：`, `；`, `「`, `」`, `『`, `』`, `（`, `）`, `《`, `》`, `…`).
+- **In-syllable typo correction & progressive commit**: Retype an initial, medial, final, or tone within the same syllable to replace it without backspacing; when typing multiple syllables, picking a prefix phrase commits it while keeping the remaining syllables ready for selection.
 - **Traditional / Simplified toggle**: Tap **繁** / **简** to switch candidate output script in place; the preference is saved automatically.
 - **Expand candidates**: Tap **⌄** on the candidate strip to expand up to 5 rows with pagination.
 - **Choice history**: Previously chosen candidates are prioritized in the first row. Toggle or clear history under **Virtual keyboard → Layout-specific keyboard settings → 中文（注音） (zh_TW_bopomofo)**.
