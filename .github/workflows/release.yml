@@ -50,9 +50,11 @@ jobs:
           fi
 
       - name: Upload workflow artifact
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: zhuyin.koplugin
+          retention-days: 7
           path: |
             dist/zhuyin.koplugin.zip
             dist/zhuyin.koplugin.zip.sha256
