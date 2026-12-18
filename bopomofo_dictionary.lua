@@ -11,7 +11,7 @@ local tone_marks = { ["ˉ"] = true, ["ˊ"] = true, ["ˇ"] = true, ["ˋ"] = true,
 local function logError(err)
     if not did_log_error then
         did_log_error = true
-        logger.err("Zhuyin dictionary unavailable:", err)
+        logger.err("Bopomofo dictionary unavailable:", err)
     end
 end
 

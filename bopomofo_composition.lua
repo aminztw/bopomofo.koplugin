@@ -8,14 +8,14 @@ local HorizontalSpan = require("ui/widget/horizontalspan")
 local Size = require("ui/size")
 local UIManager = require("ui/uimanager")
 local util = require("util")
-local History = require("ui/data/keyboardlayouts/zhuyin_history")
-local L = require("ui/data/keyboardlayouts/zhuyin_l10n")
+local History = require("ui/data/keyboardlayouts/bopomofo_history")
+local L = require("ui/data/keyboardlayouts/bopomofo_l10n")
 
 local MAX_CANDIDATES = 8
 local TONES = { ["ˉ"] = true, ["ˊ"] = true, ["ˇ"] = true, ["ˋ"] = true, ["˙"] = true }
 local MAX_SYMBOLS = 24
-local SIMPLIFIED_SETTING = "keyboard_zhuyin_simplified"
-local ZhuyinComposition = {}
+local SIMPLIFIED_SETTING = "keyboard_bopomofo_simplified"
+local BopomofoComposition = {}
 
 local function getLabelWidget(key)
     if key.label_widget then return key.label_widget end
@@ -28,7 +28,7 @@ local function getLabelWidget(key)
     return content
 end
 
-function ZhuyinComposition:new(keyboard, phonetic_keys)
+function BopomofoComposition:new(keyboard, phonetic_keys)
     local composition = setmetatable({
         keyboard = keyboard,
         phonetic_keys = phonetic_keys,
@@ -41,7 +41,7 @@ function ZhuyinComposition:new(keyboard, phonetic_keys)
     return composition
 end
 
-function ZhuyinComposition:bindInputBox()
+function BopomofoComposition:bindInputBox()
     local inputbox = self.keyboard.inputbox
     self.wrappers = {}
     for _, method in ipairs{
@@ -79,7 +79,7 @@ function ZhuyinComposition:bindInputBox()
     end))
 end
 
-function ZhuyinComposition:detach()
+function BopomofoComposition:detach()
     self:reset(true)
     for _, wrapper in ipairs(self.wrappers) do
         wrapper:revert()
@@ -87,7 +87,7 @@ function ZhuyinComposition:detach()
     self.wrappers = {}
 end
 
-function ZhuyinComposition:reset(skip_repaint)
+function BopomofoComposition:reset(skip_repaint)
     if #self.parts == 0 and not self.expanded then return end
     self.parts = {}
     if self.expanded then self.keyboard.selected = { x = 1, y = 2 } end
@@ -96,17 +96,17 @@ function ZhuyinComposition:reset(skip_repaint)
     self:updateCandidates(0, skip_repaint)
 end
 
-function ZhuyinComposition:canMarkFirstTone()
+function BopomofoComposition:canMarkFirstTone()
     local last = self.parts[#self.parts]
     return last and not TONES[last] and #self.parts < MAX_SYMBOLS
 end
 
-function ZhuyinComposition:bindSpaceKey(key)
+function BopomofoComposition:bindSpaceKey(key)
     self.space_key = key
     self:refreshSpaceKey(false)
 end
 
-function ZhuyinComposition:refreshSpaceKey(repaint)
+function BopomofoComposition:refreshSpaceKey(repaint)
     local key = self.space_key
     if not key then return end
     local label_widget = getLabelWidget(key)
@@ -119,7 +119,7 @@ function ZhuyinComposition:refreshSpaceKey(repaint)
     end
 end
 
-function ZhuyinComposition:updateCandidates(offset, skip_repaint)
+function BopomofoComposition:updateCandidates(offset, skip_repaint)
     self.simplified = G_reader_settings:isTrue(SIMPLIFIED_SETTING)
     self.offset = offset
     self.candidates = {}
@@ -133,7 +133,7 @@ function ZhuyinComposition:updateCandidates(offset, skip_repaint)
     end
 end
 
-function ZhuyinComposition:choose(index, remember)
+function BopomofoComposition:choose(index, remember)
     local candidate = self.candidates[index]
     if not candidate then return false end
     if remember then
@@ -144,7 +144,7 @@ function ZhuyinComposition:choose(index, remember)
     return true
 end
 
-function ZhuyinComposition:addChar(key)
+function BopomofoComposition:addChar(key)
     if self.keyboard.keyboard_layer > 2 then return false end
     if key == " " and #self.parts > 0 then
         if self:canMarkFirstTone() then
@@ -167,7 +167,7 @@ function ZhuyinComposition:addChar(key)
     return false
 end
 
-function ZhuyinComposition:hideKeyboard()
+function BopomofoComposition:hideKeyboard()
     self.preserve_on_hide = true
     if self.keyboard:isVisible() and not self.keyboard.lock_visibility then
         self.keyboard:onClose()
@@ -175,7 +175,7 @@ function ZhuyinComposition:hideKeyboard()
     self.preserve_on_hide = nil
 end
 
-function ZhuyinComposition:onKeyboardHidden()
+function BopomofoComposition:onKeyboardHidden()
     if self.preserve_on_hide then
         self.expanded = nil
         self.page_offsets = {}
@@ -184,7 +184,7 @@ function ZhuyinComposition:onKeyboardHidden()
     end
 end
 
-function ZhuyinComposition:setExpanded(expanded)
+function BopomofoComposition:setExpanded(expanded)
     self.expanded = expanded or nil
     self.keyboard.selected = { x = 1, y = self.expanded and 1 or 2 }
     self.page_offsets = {}
@@ -192,7 +192,7 @@ function ZhuyinComposition:setExpanded(expanded)
     self.keyboard:_refresh(false)
 end
 
-function ZhuyinComposition:bindScriptKey(key)
+function BopomofoComposition:bindScriptKey(key)
     local label_widget = getLabelWidget(key)
     key.skiptap = true
     if label_widget then
@@ -210,7 +210,7 @@ function ZhuyinComposition:bindScriptKey(key)
     end
 end
 
-function ZhuyinComposition:attachPanel(VirtualKey, container, layout, width, height, gap)
+function BopomofoComposition:attachPanel(VirtualKey, container, layout, width, height, gap)
     self.space_key = nil
     self.panel_expanded = self.expanded
     self.replacePanel = nil
@@ -241,7 +241,7 @@ function ZhuyinComposition:attachPanel(VirtualKey, container, layout, width, hei
     end
 end
 
-function ZhuyinComposition:addPanel(VirtualKey, group, layout, width, height, gap)
+function BopomofoComposition:addPanel(VirtualKey, group, layout, width, height, gap)
     if self.keyboard.keyboard_layer > 2 then
         layout[#layout + 1] = {}
         group[#group + 1] = VerticalSpan:new{ width = height + gap }
@@ -258,7 +258,7 @@ function ZhuyinComposition:addPanel(VirtualKey, group, layout, width, height, ga
     local columns = math.min(MAX_CANDIDATES, math.floor((usable_width + gap) / (control_width + gap)))
     local entries = {}
     if code ~= "" then
-        local Dictionary = require("ui/data/keyboardlayouts/zhuyin_dictionary")
+        local Dictionary = require("ui/data/keyboardlayouts/bopomofo_dictionary")
         entries = Dictionary.lookup(code, row_limit * columns + 1,
             self.offset, self.simplified)
     end
@@ -395,4 +395,4 @@ function ZhuyinComposition:addPanel(VirtualKey, group, layout, width, height, ga
     end
 end
 
-return ZhuyinComposition
+return BopomofoComposition

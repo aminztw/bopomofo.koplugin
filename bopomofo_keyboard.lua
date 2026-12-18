@@ -1,5 +1,5 @@
-local ZhuyinComposition = require("ui/data/keyboardlayouts/zhuyin_composition")
-local History = require("ui/data/keyboardlayouts/zhuyin_history")
+local BopomofoComposition = require("ui/data/keyboardlayouts/bopomofo_composition")
+local History = require("ui/data/keyboardlayouts/bopomofo_history")
 
 local rows = {
     { "ㄅ", "ㄉ", "ˇ", "ˋ", "ㄓ", "ˊ", "˙", "ㄚ", "ㄞ", "ㄢ", "ㄦ" },
@@ -74,6 +74,6 @@ return {
     other_keys = other_keys,
     genMenuItems = History.genMenuItems,
     newComposition = function(keyboard)
-        return ZhuyinComposition:new(keyboard, phonetic_keys)
+        return BopomofoComposition:new(keyboard, phonetic_keys)
     end,
 }

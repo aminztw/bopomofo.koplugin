@@ -1,10 +1,11 @@
-describe("Zhuyin standalone plugin", function()
-    local plugin_dir = os.getenv("ZHUYIN_PLUGIN_DIR") or "."
-    local Dictionary_module = "ui/data/keyboardlayouts/zhuyin_dictionary"
-    local layout = "zh_TW_zhuyin"
-    local simplified_setting = "keyboard_zhuyin_simplified"
-    local choice_history_setting = "keyboard_zhuyin_choice_history"
-    local remember_choices_setting = "keyboard_zhuyin_remember_choices"
+describe("Bopomofo standalone plugin", function()
+    local plugin_dir = os.getenv("BOPOMOFO_PLUGIN_DIR") or "."
+    local Dictionary_module = "ui/data/keyboardlayouts/bopomofo_dictionary"
+    local History_module = "ui/data/keyboardlayouts/bopomofo_history"
+    local layout = "zh_TW_bopomofo"
+    local simplified_setting = "keyboard_bopomofo_simplified"
+    local choice_history_setting = "keyboard_bopomofo_choice_history"
+    local remember_choices_setting = "keyboard_bopomofo_remember_choices"
 
     local InputText
     local Language
@@ -59,14 +60,14 @@ describe("Zhuyin standalone plugin", function()
         end)
 
         it("loads cleanly, exposes metadata, and is idempotent on reload", function()
-            assert.equals("zhuyin", plugin.name)
-            assert.equals("zh_TW_keyboard", VirtualKeyboard.lang_to_keyboard_layout[layout])
+            assert.equals("bopomofo", plugin.name)
+            assert.equals("bopomofo_keyboard", VirtualKeyboard.lang_to_keyboard_layout[layout])
             assert.is_true(VirtualKeyboard.lang_has_submenu[layout])
             assert.equals("ㄅ", VirtualKeyboard:getLayoutShortName(layout))
             assert.equals("中文（注音）", Language:getLanguageName(layout))
 
             local reloaded = dofile(plugin_dir .. "/main.lua")
-            assert.equals("zhuyin", reloaded.name)
+            assert.equals("bopomofo", reloaded.name)
 
             settings:saveSetting("language", "zh_TW")
             local meta_tw = dofile(plugin_dir .. "/_meta.lua")
@@ -75,7 +76,43 @@ describe("Zhuyin standalone plugin", function()
 
             settings:saveSetting("language", "en")
             local meta_en = dofile(plugin_dir .. "/_meta.lua")
-            assert.equals("Zhuyin keyboard", meta_en.fullname)
+            assert.equals("Bopomofo (Zhuyin) keyboard", meta_en.fullname)
+        end)
+
+        it("migrates legacy zh_TW_zhuyin and keyboard_zhuyin_* settings seamlessly", function()
+            local prev_simplified = settings:readSetting(simplified_setting)
+            local prev_remember_choices = settings:readSetting(remember_choices_setting)
+            local prev_choice_history = settings:readSetting(choice_history_setting)
+            local legacy_history = { entries = { ["t:ㄋㄧˇ"] = { candidate = "妳", sequence = 1 } }, count = 1, sequence = 1 }
+
+            settings:delSetting(simplified_setting)
+            settings:delSetting(remember_choices_setting)
+            settings:delSetting(choice_history_setting)
+            settings:saveSetting("keyboard_layout", "zh_TW_zhuyin")
+            settings:saveSetting("keyboard_layout_default", "zh_TW_zhuyin")
+            settings:saveSetting("keyboard_layouts", { "zh_TW_zhuyin", "en", "zh_TW_bopomofo" })
+            settings:saveSetting("keyboard_zhuyin_simplified", true)
+            settings:saveSetting("keyboard_zhuyin_remember_choices", false)
+            settings:saveSetting("keyboard_zhuyin_choice_history", legacy_history)
+
+            plugin.migrateLegacySettings(settings)
+
+            assert.equals("zh_TW_bopomofo", settings:readSetting("keyboard_layout"))
+            assert.equals("zh_TW_bopomofo", settings:readSetting("keyboard_layout_default"))
+            assert.same({ "zh_TW_bopomofo", "en" }, settings:readSetting("keyboard_layouts"))
+            assert.is_true(settings:readSetting(simplified_setting))
+            assert.is_false(settings:readSetting(remember_choices_setting))
+            assert.same(legacy_history, settings:readSetting(choice_history_setting))
+            assert.is_false(settings:has("keyboard_zhuyin_simplified"))
+            assert.is_false(settings:has("keyboard_zhuyin_remember_choices"))
+            assert.is_false(settings:has("keyboard_zhuyin_choice_history"))
+
+            settings:delSetting("keyboard_zhuyin_simplified")
+            settings:delSetting("keyboard_zhuyin_remember_choices")
+            settings:delSetting("keyboard_zhuyin_choice_history")
+            settings:saveSetting(simplified_setting, prev_simplified)
+            settings:saveSetting(remember_choices_setting, prev_remember_choices)
+            settings:saveSetting(choice_history_setting, prev_choice_history)
         end)
 
         it("registers menu entries and globe key short names", function()
@@ -97,7 +134,7 @@ describe("Zhuyin standalone plugin", function()
             local submenu = menu_keyboard_layout[2].sub_item_table_func()
             local found_zhuyin_submenu = false
             for _, entry in ipairs(submenu) do
-                if entry.text == "中文（注音） (zh_TW_zhuyin)" then
+                if entry.text == "中文（注音） (zh_TW_bopomofo)" then
                     found_zhuyin_submenu = true
                     local sub = entry.sub_item_table_func()
                     assert.equals("記住注音選字", sub[1].text)
@@ -307,7 +344,7 @@ describe("Zhuyin standalone plugin", function()
         it("records Enter but leaves implicit punctuation commits out of the history", function()
             inputbox = InputText:new{}
             local keyboard = inputbox.keyboard
-            local History = require("ui/data/keyboardlayouts/zhuyin_history")
+            local History = require(History_module)
             local code = "ㄕˉ"
 
             for _, symbol in ipairs{ "ㄕ", " ", "，" } do press(keyboard, symbol) end
@@ -322,7 +359,7 @@ describe("Zhuyin standalone plugin", function()
             inputbox = InputText:new{}
             local keyboard = inputbox.keyboard
             local composition = keyboard.composition
-            local History = require("ui/data/keyboardlayouts/zhuyin_history")
+            local History = require(History_module)
             History.remember("ㄅ", false, "捌")
             press(keyboard, "ㄅ")
             assert.equals("吧", composition.candidates[1])
@@ -343,7 +380,7 @@ describe("Zhuyin standalone plugin", function()
         end)
 
         it("clears both scripts after confirming the layout menu action", function()
-            local History = require("ui/data/keyboardlayouts/zhuyin_history")
+            local History = require(History_module)
             local UIManager = require("ui/uimanager")
             local menu = History.genMenuItems()
             local dialog
@@ -371,7 +408,7 @@ describe("Zhuyin standalone plugin", function()
         end)
 
         it("evicts the least recently chosen code when the history reaches its limit", function()
-            local History = require("ui/data/keyboardlayouts/zhuyin_history")
+            local History = require(History_module)
             for index = 1, 200 do History.remember(tostring(index), false, "字") end
             History.remember("1", false, "新")
             History.remember("201", true, "新")
