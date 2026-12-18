@@ -14,7 +14,7 @@ Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KORea
 
 ### 相容性與已測試版本
 
-- **適用版本**：**原版 KOReader** 及 **[m-tky/koreader-tategumi](https://github.com/m-tky/koreader-tategumi)**（純 Lua 外掛，不需重新編譯 C/C++）。
+- **適用版本**：**原版 KOReader** 及 **[m-tky/koreader-tategumi](https://github.com/m-tky/koreader-tategumi)**（不需重裝 KOReader，放入外掛資料夾即可使用）。
 - **已測試版本**：
   - KOReader **`v2026.07.2`**（Android 實機）
   - KOReader **`v2026.10.1`**（Android 實機）
@@ -55,7 +55,7 @@ Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KORea
 
 ### Compatibility & Tested Versions
 
-- **Supported builds**: **Upstream KOReader** and **[m-tky/koreader-tategumi](https://github.com/m-tky/koreader-tategumi)** (pure Lua plugin; no C/C++ rebuild required).
+- **Supported builds**: **Upstream KOReader** and **[m-tky/koreader-tategumi](https://github.com/m-tky/koreader-tategumi)** (drop-in plugin; no need to reinstall KOReader).
 - **Tested versions**:
   - KOReader **`v2026.07.2`** (verified on Android device)
   - KOReader **`v2026.10.1`** (verified on Android device)
