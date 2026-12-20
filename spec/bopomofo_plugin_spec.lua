@@ -261,6 +261,41 @@ describe("Bopomofo standalone plugin", function()
             settings:saveSetting(remember_choices_setting, previous_remember_choices)
         end)
 
+        it("falls back safely when composition lacks attachPanel", function()
+            inputbox = InputText:new{}
+            local keyboard = inputbox.keyboard
+            keyboard.composition.attachPanel = nil
+            assert.has_no.errors(function()
+                keyboard:addKeys()
+            end)
+            assert.is_nil(keyboard.composition)
+        end)
+
+        it("falls back safely when composition lacks detach", function()
+            inputbox = InputText:new{}
+            local keyboard = inputbox.keyboard
+            keyboard.composition.detach = nil
+            assert.has_no.errors(function()
+                keyboard:detachComposition()
+            end)
+            assert.is_nil(keyboard.composition)
+        end)
+
+        it("falls back to the standard keyboard when the composition is incomplete", function()
+            inputbox = InputText:new{}
+            local keyboard = inputbox.keyboard
+            local keyboard_layout = require("ui/data/keyboardlayouts/bopomofo_keyboard")
+            local orig_new_composition = keyboard_layout.newComposition
+            keyboard_layout.newComposition = function()
+                return {}
+            end
+            assert.has_no.errors(function()
+                keyboard:init()
+            end)
+            assert.is_nil(keyboard.composition)
+            keyboard_layout.newComposition = orig_new_composition
+        end)
+
         it("keeps the main keyboard in eleven equal-width columns", function()
             inputbox = InputText:new{}
             local keyboard = inputbox.keyboard
