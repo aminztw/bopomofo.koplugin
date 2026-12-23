@@ -247,6 +247,11 @@ function VirtualKeyboard:init()
     end
     local ok_composition, composition = pcall(keyboard.newComposition, self)
     if not ok_composition or not isUsableComposition(composition) then
+        logger.warn("BopomofoPlugin: composition unavailable, falling back to English keyboard:",
+            not ok_composition and composition or "incomplete composition")
+        if ok_composition and type(composition) == "table" and type(composition.detach) == "function" then
+            pcall(function() composition:detach() end)
+        end
         self.composition = nil
         self.other_keys = nil
         self.key_rows = nil
@@ -304,7 +309,7 @@ local orig_addKeys = VirtualKeyboard.addKeys
 function VirtualKeyboard:addKeys()
     if not isUsableComposition(self.composition) then
         if self.composition then
-            self.composition = nil
+            self:detachComposition()
         end
         return orig_addKeys(self)
     end

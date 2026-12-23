@@ -19,7 +19,7 @@ Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KORea
   - KOReader **`v2026.07.2`**（Android 實機）
   - KOReader **`v2026.10.1`**（Android 實機）
   - KOReader **`v2026.12.x`** 與 **`m-tky/koreader-tategumi`**（自動化測試與模擬器）
-- **[KOReader-TW](https://github.com/aminztw/koreader-tategumi) 相容防呆**：已內建本注音外掛（並整合繁中直排與英數縱中橫等增強功能），重複放置時會自動偵測並略過，不會衝突或當機。
+- **[KOReader-TW](https://github.com/aminztw/koreader-tw) 相容防呆**：已內建本注音外掛（並整合繁中直排與英數縱中橫等增強功能），重複放置時會自動偵測並略過，不會衝突或當機。
 
 ### 安裝方式
 
@@ -60,7 +60,7 @@ Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KORea
   - KOReader **`v2026.07.2`** (verified on Android device)
   - KOReader **`v2026.10.1`** (verified on Android device)
   - KOReader **`v2026.12.x`** & **`m-tky/koreader-tategumi`** (emulator & Busted test suite)
-- **[KOReader-TW](https://github.com/aminztw/koreader-tategumi) guard**: Already bundles this plugin (along with Traditional Chinese vertical reading and TCY enhancements); automatically skips patching if built-in Bopomofo (Zhuyin) support is already present.
+- **[KOReader-TW](https://github.com/aminztw/koreader-tw) guard**: Already bundles this plugin (along with Traditional Chinese vertical reading and TCY enhancements); automatically skips patching if built-in Bopomofo (Zhuyin) support is already present.
 
 ### Installation
 
