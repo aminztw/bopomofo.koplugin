@@ -16,6 +16,28 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
 
+      - name: Verify _meta.lua version matches tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+
+          text = open("_meta.lua", "r", encoding="utf-8").read()
+          m = re.search(r'version\s*=\s*"([^"]+)"', text)
+          if not m:
+              print("ERROR: version not found in _meta.lua", file=sys.stderr)
+              sys.exit(1)
+          meta_ver = m.group(1)
+          tag = os.environ["TAG"]
+          tag_ver = tag[1:] if tag.startswith("v") else tag
+          if meta_ver != tag_ver:
+              print(f"ERROR: _meta.lua version ({meta_ver}) != tag version ({tag_ver})", file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified _meta.lua version {meta_ver} matches tag {tag}")
+          PY
+
       - name: Package bopomofo.koplugin.zip
         run: |
           rm -rf dist
@@ -49,6 +71,55 @@ jobs:
             exit 1
           fi
 
+      - name: Generate plugin-manifest.json
+        env:
+          GITHUB_REF: ${{ github.ref }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, re, sys
+
+          text = open("_meta.lua", "r", encoding="utf-8").read()
+          m = re.search(r'version\s*=\s*"([^"]+)"', text)
+          if not m:
+              print("ERROR: version not found in _meta.lua", file=sys.stderr)
+              sys.exit(1)
+          meta_ver = m.group(1)
+          ref = os.environ.get("GITHUB_REF", "")
+          if ref.startswith("refs/tags/v"):
+              tag = os.environ["TAG"]
+              version = tag[1:] if tag.startswith("v") else tag
+              if version != meta_ver:
+                  print(f"ERROR: _meta.lua version ({meta_ver}) != tag version ({version})", file=sys.stderr)
+                  sys.exit(1)
+          else:
+              version = meta_ver
+
+          sha_line = open("dist/bopomofo.koplugin.zip.sha256", "r", encoding="utf-8").read().strip()
+          zip_sha256 = sha_line.split()[0]
+
+          manifest = {
+              "schema_version": 1,
+              "id": "bopomofo",
+              "folder": "bopomofo.koplugin",
+              "version": version,
+              "tag": "v" + version,
+              "zip_url": f"https://github.com/aminztw/bopomofo.koplugin/releases/download/v{version}/bopomofo.koplugin.zip",
+              "zip_sha256": zip_sha256,
+              "zip_size_bytes": os.path.getsize("dist/bopomofo.koplugin.zip"),
+              "published_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "release_notes_i18n": {
+                  "zh_TW": "注音鍵盤外掛正式版本 v" + version,
+                  "en": "Bopomofo (Zhuyin) keyboard plugin v" + version,
+              },
+          }
+
+          with open("dist/plugin-manifest.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
+          cat dist/plugin-manifest.json
+
       - name: Upload workflow artifact
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7.0.2
@@ -58,6 +129,7 @@ jobs:
           path: |
             dist/bopomofo.koplugin.zip
             dist/bopomofo.koplugin.zip.sha256
+            dist/plugin-manifest.json
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -83,9 +155,9 @@ jobs:
           EOF
           )
           if gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release upload "${TAG}" dist/bopomofo.koplugin.zip dist/bopomofo.koplugin.zip.sha256 --clobber
+            gh release upload "${TAG}" dist/bopomofo.koplugin.zip dist/bopomofo.koplugin.zip.sha256 dist/plugin-manifest.json --clobber
           else
-            gh release create "${TAG}" dist/bopomofo.koplugin.zip dist/bopomofo.koplugin.zip.sha256 \
+            gh release create "${TAG}" dist/bopomofo.koplugin.zip dist/bopomofo.koplugin.zip.sha256 dist/plugin-manifest.json \
               --title "${TAG}" \
               --notes "${NOTES}"
           fi
