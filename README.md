@@ -1,5 +1,9 @@
 # bopomofo.koplugin
 
+![KOReader Plugin](https://img.shields.io/badge/KOReader-Plugin-2ea44f)
+![Devices](https://img.shields.io/badge/Devices-Kindle%20%7C%20Kobo%20%7C%20Android%20%7C%20PocketBook-blue)
+![License](https://img.shields.io/badge/License-AGPLv3-lightgrey)
+
 專為電子紙打造的高效率離線注音（Bopomofo）KOReader 虛擬鍵盤外掛——內建 17 萬筆台灣常用詞庫、免連網，在低記憶體的舊款閱讀器上也能流暢輸入；打字時只局部更新候選列以減少閃爍，並支援同位修正、漸進選字、智慧空白鍵、上滑數字標點、持久化選字記憶與繁／簡體即時切換。
 
 Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KOReader — bundled with 170K+ Taiwanese phrases for instant offline lookup even on low-memory e-readers, with partial candidate-bar updates to minimize screen flashes, in-syllable typo correction, progressive prefix commit, smart Space, swipe digits/punctuation, persistent choice history, and live Traditional/Simplified switching.
@@ -12,29 +16,20 @@ Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KORea
 
 ## 繁體中文
 
-### 相容性與已測試版本
+### 📥 安裝方式
 
-- **適用版本**：**原版 KOReader** 及 **[m-tky/koreader-tategumi](https://github.com/m-tky/koreader-tategumi)**（不需重裝 KOReader，放入外掛資料夾即可使用）。
-- **已測試版本**：
-  - KOReader **`v2026.07.2`**（Android 實機）
-  - KOReader **`v2026.10.1`**（Android 實機）
-  - KOReader **`v2026.12.x`** 與 **`m-tky/koreader-tategumi`**（自動化測試與模擬器）
-- **[KOReader-TW](https://github.com/aminztw/koreader-tw) 相容防呆**：已內建本注音外掛（並整合繁中直排與英數縱中橫等增強功能），重複放置時會自動偵測並略過，不會衝突或當機。
-
-### 安裝方式
-
-1. 前往 [Releases 最新版本](https://github.com/aminztw/bopomofo.koplugin/releases/latest) 下載 **`bopomofo.koplugin.zip`** 並解壓縮（會直接解出 `bopomofo.koplugin/` 資料夾；開發者也可用 `git clone` 取得原始碼）。
+1. 直接下載最新版：**[bopomofo.koplugin.zip](https://github.com/aminztw/bopomofo.koplugin/releases/latest/download/bopomofo.koplugin.zip)**（也可前往 [Releases 頁面](https://github.com/aminztw/bopomofo.koplugin/releases/latest) 查看版本紀錄；開發者也可用 `git clone` 取得原始碼）。解壓縮後會直接得到 `bopomofo.koplugin/` 資料夾。
 2. 將整個 `bopomofo.koplugin/` 資料夾複製到設備的 KOReader `plugins/` 目錄：
    - **Kindle**：`koreader/plugins/bopomofo.koplugin/`
-   - **Kobo**：`.adds/koreader/plugins/bopomofo.koplugin/`
+   - **Kobo**：`.adds/koreader/plugins/bopomofo.koplugin/`（看不到 `.adds` 的話，請先在電腦開啟「顯示隱藏檔案」）
    - **Android**：`/sdcard/koreader/plugins/bopomofo.koplugin/`
    - **PocketBook**：`system/config/koreader/plugins/bopomofo.koplugin/`（或視機型路徑放置）
    - 確認資料夾第一層直接看得到 `main.lua`、`_meta.lua` 與 `bopomofo_dictionary.sqlite3`（不要多套一層資料夾）。
    - **從舊版 `zhuyin.koplugin` 升級**：請先刪除設備中的舊資料夾 `plugins/zhuyin.koplugin/`，原有鍵盤設定與選字紀錄會自動遷移。
 3. 重新啟動 KOReader。
-4. 打開任意輸入框或進入頂部選單：**⚙ 設定 → 螢幕 → 虛擬鍵盤 → 鍵盤配置**，勾選 **中文（注音） (ㄅ)**（長按可設為預設鍵盤）。
+4. 打開任意輸入框或進入頂部選單：**設定 → 螢幕 → 虛擬鍵盤 → 鍵盤配置**，勾選 **中文（注音） (ㄅ)**（長按可設為預設鍵盤）。
 
-### 使用說明
+### ⌨️ 使用說明
 
 - **一聲／智慧空白鍵**：輸入未標聲調且存在一聲讀音的注音時，空白鍵會變成「一聲（ˉ）」；已有聲調或無一聲讀音時，按空白鍵直接送出首選字，也能用換行或標點送出。
 - **上滑數字與常用標點**：第一排注音鍵上滑可直接輸入數字 `1–0` 與 `-`；右側 `，` 與 `。` 鍵支援上滑與多方向滑動輸入 `！`、`？`、`、`、`：`、`；`、`「`、`」`、`『`、`』`、`（`、`）`、`《`、`》`、`…`。
@@ -45,29 +40,34 @@ Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KORea
 - **密碼與數字欄位**：會自動切回英文／數字鍵盤，不影響登入與數值輸入。
 - **電子紙加速小技巧**：在 KOReader **設定 → 螢幕 → 虛擬鍵盤** 關閉「**按鍵閃爍**」，打字跟手度會再更流暢。
 
+### 📱 相容性與已測試版本
+
+- **適用版本**：**原版 KOReader** 及 **[m-tky/koreader-tategumi](https://github.com/m-tky/koreader-tategumi)**（不需重裝 KOReader，放入外掛資料夾即可使用）。
+- **已測試版本**：
+  - KOReader **`v2026.07.2`**（Android 實機）
+  - KOReader **`v2026.10.1`**（Android 實機）
+  - KOReader **`v2026.12.x`** 與 **`m-tky/koreader-tategumi`**（自動化測試與模擬器）
+- **[KOReader-TW](https://github.com/aminztw/koreader-tw) 相容防呆**：已內建本注音外掛（並整合繁中直排與英數縱中橫等增強功能），重複放置時會自動偵測並略過，不會衝突或當機。
+
 ### 停用或移除
 
 - 在 **外掛管理** 關閉「注音鍵盤」或刪除 `bopomofo.koplugin/` 資料夾並重啟後，KOReader 會自動安全退回英文鍵盤，不會閃退；選字紀錄也不會遺失。
+
+### 🔗 相關外掛
+
+- [pocketdictionary.koplugin](https://github.com/aminztw/pocketdictionary.koplugin) — 在 KOReader 直接下載教育部與多語離線辭典，支援繁簡互通與 Kobo／BOOX／HyRead 原生字典
+- [tcfontman.koplugin](https://github.com/aminztw/tcfontman.koplugin) — 連 Wi-Fi 下載並管理 15 款免費繁中、簡轉繁與注音字型
 
 ---
 
 ## English
 
-### Compatibility & Tested Versions
+### 📥 Installation
 
-- **Supported builds**: **Upstream KOReader** and **[m-tky/koreader-tategumi](https://github.com/m-tky/koreader-tategumi)** (drop-in plugin; no need to reinstall KOReader).
-- **Tested versions**:
-  - KOReader **`v2026.07.2`** (verified on Android device)
-  - KOReader **`v2026.10.1`** (verified on Android device)
-  - KOReader **`v2026.12.x`** & **`m-tky/koreader-tategumi`** (emulator & Busted test suite)
-- **[KOReader-TW](https://github.com/aminztw/koreader-tw) guard**: Already bundles this plugin (along with Traditional Chinese vertical reading and TCY enhancements); automatically skips patching if built-in Bopomofo (Zhuyin) support is already present.
-
-### Installation
-
-1. Download **`bopomofo.koplugin.zip`** from the [latest Release](https://github.com/aminztw/bopomofo.koplugin/releases/latest) and extract it (you can also `git clone` directly as `bopomofo.koplugin`).
+1. Download the latest zip directly: **[bopomofo.koplugin.zip](https://github.com/aminztw/bopomofo.koplugin/releases/latest/download/bopomofo.koplugin.zip)** (or browse the [Releases page](https://github.com/aminztw/bopomofo.koplugin/releases/latest); developers can also `git clone` directly as `bopomofo.koplugin`). Extract it to get the `bopomofo.koplugin/` folder.
 2. Copy the extracted `bopomofo.koplugin/` folder into your KOReader `plugins/` directory:
    - **Kindle**: `koreader/plugins/bopomofo.koplugin/`
-   - **Kobo**: `.adds/koreader/plugins/bopomofo.koplugin/`
+   - **Kobo**: `.adds/koreader/plugins/bopomofo.koplugin/` (enable hidden files on your computer if `.adds` is not visible)
    - **Android**: `/sdcard/koreader/plugins/bopomofo.koplugin/`
    - **PocketBook**: `system/config/koreader/plugins/bopomofo.koplugin/` (varies by device)
    - Make sure `main.lua`, `_meta.lua`, and `bopomofo_dictionary.sqlite3` sit directly inside `bopomofo.koplugin/` (avoid an extra nested folder).
@@ -75,7 +75,7 @@ Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KORea
 3. Restart KOReader.
 4. Open **Settings → Screen → Virtual keyboard → Keyboard layouts** and check **中文（注音） (ㄅ)** (long-press to set it as the default layout).
 
-### Usage
+### ⌨️ Usage
 
 - **Smart Space / First tone**: While composing an untoned syllable with 1st-tone candidates, Space marks the 1st tone (`ˉ`); when already toned or when no 1st-tone reading exists, Space commits the top candidate directly.
 - **Swipe digits & punctuation**: Swipe up on Row 1 keys for `1–0` and `-`; swipe on `，` and `。` for common fullwidth punctuation (`！`, `？`, `、`, `：`, `；`, `「`, `」`, `『`, `』`, `（`, `）`, `《`, `》`, `…`).
@@ -86,13 +86,27 @@ Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KORea
 - **Password & numeric fields**: Automatically fall back to the standard English/numeric keyboard.
 - **E-ink speed tip**: Turn off **Flash keyboard** under KOReader **Settings → Screen → Virtual keyboard** for noticeably snappier typing on e-ink devices.
 
+### 📱 Compatibility & Tested Versions
+
+- **Supported builds**: **Upstream KOReader** and **[m-tky/koreader-tategumi](https://github.com/m-tky/koreader-tategumi)** (drop-in plugin; no need to reinstall KOReader).
+- **Tested versions**:
+  - KOReader **`v2026.07.2`** (verified on Android device)
+  - KOReader **`v2026.10.1`** (verified on Android device)
+  - KOReader **`v2026.12.x`** & **`m-tky/koreader-tategumi`** (emulator & Busted test suite)
+- **[KOReader-TW](https://github.com/aminztw/koreader-tw) guard**: Already bundles this plugin (along with Traditional Chinese vertical reading and TCY enhancements); automatically skips patching if built-in Bopomofo (Zhuyin) support is already present.
+
 ### Disabling or Uninstalling
 
 - Disabling the plugin in **Plugin management** or removing `bopomofo.koplugin/` and restarting safely falls back to the English keyboard without crashing.
 
+### 🔗 Related Plugins
+
+- [pocketdictionary.koplugin](https://github.com/aminztw/pocketdictionary.koplugin) — download MOE Chinese and multilingual offline dictionaries with S2T/T2S and Kobo/BOOX/HyRead native export
+- [tcfontman.koplugin](https://github.com/aminztw/tcfontman.koplugin) — download and manage 15 free Traditional Chinese, S2T, and Bopomofo fonts over Wi-Fi
+
 ---
 
-## 詞庫來源與授權 / Dictionary Credits & Licenses
+## 📄 詞庫來源與授權 / Dictionary Credits & Licenses
 
 - 本外掛採用 AGPLv3 授權（見 [LICENSE](LICENSE)）。/ Licensed under AGPLv3 (see [LICENSE](LICENSE)).
 - 離線注音詞庫源自 [openvanilla/McBopomofo](https://github.com/openvanilla/McBopomofo)（`3.1.1`）、libtabe 與 [OpenCC](https://github.com/BYVoid/OpenCC)（`1.1.9`），詳細說明與授權文件見 [BOPOMOFO_DICTIONARY_CREDITS.md](BOPOMOFO_DICTIONARY_CREDITS.md) 與 [licenses/](licenses/)。
