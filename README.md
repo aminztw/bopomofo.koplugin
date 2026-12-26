@@ -55,6 +55,7 @@ Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KORea
 
 ### 🔗 相關外掛
 
+- [kaijuan.koplugin](https://github.com/aminztw/kaijuan.koplugin) — 連 Wi-Fi 搜尋、逛書架與下載合法中文電子書（寶島書庫、維基文庫、古騰堡中文書庫、公開數位圖書館與私人 OPDS）
 - [pocketdictionary.koplugin](https://github.com/aminztw/pocketdictionary.koplugin) — 在 KOReader 直接下載教育部與多語離線辭典，支援繁簡互通與 Kobo／BOOX／HyRead 原生字典
 - [tcfontman.koplugin](https://github.com/aminztw/tcfontman.koplugin) — 連 Wi-Fi 下載並管理 15 款免費繁中、簡轉繁與注音字型
 
@@ -101,6 +102,7 @@ Fast, e-ink-friendly offline Bopomofo (Zhuyin) virtual keyboard plugin for KORea
 
 ### 🔗 Related Plugins
 
+- [kaijuan.koplugin](https://github.com/aminztw/kaijuan.koplugin) — search, browse, and download legal Chinese ebooks over Wi-Fi (epub.tw, Wikisource, Project Gutenberg, Internet Archive, and custom OPDS)
 - [pocketdictionary.koplugin](https://github.com/aminztw/pocketdictionary.koplugin) — download MOE Chinese and multilingual offline dictionaries with S2T/T2S and Kobo/BOOX/HyRead native export
 - [tcfontman.koplugin](https://github.com/aminztw/tcfontman.koplugin) — download and manage 15 free Traditional Chinese, S2T, and Bopomofo fonts over Wi-Fi
 
