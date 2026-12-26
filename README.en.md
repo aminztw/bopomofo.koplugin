@@ -55,15 +55,6 @@ An offline Taiwanese Bopomofo (Zhuyin) keyboard with 170K+ phrases, built to run
 - Supports **upstream KOReader** (tested on `v2026.07.2`, `v2026.10.1`, `v2026.12.x`) and **[m-tky/koreader-tategumi](https://github.com/m-tky/koreader-tategumi)**; safely auto-skips if already bundled in **KOReader TW**.
 - Disabling or deleting the plugin safely falls back to the English keyboard without losing choice history.
 
-## 🧩 Related Plugins & KOReader TW
-
-| Project | Description |
-| --- | --- |
-| **[KOReader TW](https://github.com/aminztw/koreader-tw)** | Traditional Chinese vertical-reading fork (bundles all four plugins) |
-| [kaijuan.koplugin](https://github.com/aminztw/kaijuan.koplugin) | Search, browse, and download legal Chinese ebooks over Wi-Fi |
-| [pocketdictionary.koplugin](https://github.com/aminztw/pocketdictionary.koplugin) | Offline MOE & multilingual dictionaries with native reader export |
-| [tcfontman.koplugin](https://github.com/aminztw/tcfontman.koplugin) | Download 15 free TC, S2T, and Bopomofo fonts over Wi-Fi |
-
 ## 🙏 Dictionary Credits & License
 
 - Licensed under **AGPLv3** ([`LICENSE`](LICENSE)).
