@@ -27,3 +27,17 @@ jobs:
             luajit -bl "${file}" >/dev/null
           done
           luacheck .
+
+      - name: Run standalone unit tests and verify SQLite dictionary
+        run: |
+          luajit spec/standalone_test.lua
+          python3 -m py_compile tools/build_bopomofo_dictionary.py
+          python3 - <<'PY'
+          import sqlite3
+          con = sqlite3.connect("bopomofo_dictionary.sqlite3")
+          cnt = con.execute("SELECT COUNT(*) FROM candidates").fetchone()[0]
+          assert cnt > 10000, f"Unexpectedly small dictionary: {cnt}"
+          sample = con.execute("SELECT candidate, simplified FROM candidates WHERE code = ? LIMIT 5", ("ㄊㄞˊㄨㄢˉ",)).fetchall()
+          assert len(sample) > 0, "Expected sample candidates for ㄊㄞˊㄨㄢˉ"
+          print(f"Verified SQLite dictionary: {cnt} rows, sample={sample[:3]}")
+          PY
