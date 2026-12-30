@@ -79,6 +79,16 @@ Tap **`繁` / `简`** in the bottom row to switch scripts live—great for searc
 - Supports **upstream KOReader** (tested on `v2026.07.2`, `v2026.10.1`, `v2026.12.x`) and **[m-tky/koreader-tategumi](https://github.com/m-tky/koreader-tategumi)**; safely auto-skips if already bundled in **KOReader TW**.
 - Disabling or deleting the plugin safely falls back to the English keyboard without losing choice history.
 
+## 🧭 KOReader TW Plugin Ecosystem
+
+| Project | Highlights |
+| --- | --- |
+| **[KOReader TW](https://github.com/aminztw/koreader-tw)** | Traditional Chinese vertical reading &amp; color e-ink tuning, bundling all four plugins below |
+| **[KaiJuan Library](https://github.com/aminztw/kaijuan.koplugin)** | Browse free legal Chinese catalogs &amp; private OPDS over Wi-Fi as clean offline books |
+| **[Pocket Dictionary](https://github.com/aminztw/pocketdictionary.koplugin)** | Official MOE dictionaries, vertical Moedict mode, cross-script lookup &amp; native sync |
+| **[TC Font Manager](https://github.com/aminztw/tcfontman.koplugin)** | One-tap Wi-Fi installer for open-source TC, S2T, CNS Ext-B &amp; Bopomofo fonts |
+| **Offline Bopomofo** *(This plugin)* | 170K+ phrase Daqian Zhuyin keyboard with low-flash updates &amp; live T/S toggle |
+
 <a id="credits"></a>
 ## 🙏 Dictionary Credits &amp; License
 

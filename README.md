@@ -79,6 +79,16 @@
 - 支援 **原版 KOReader**（已測 `v2026.07.2`、`v2026.10.1`、`v2026.12.x`）與 **[m-tky/koreader-tategumi](https://github.com/m-tky/koreader-tategumi)**；重複裝進 **KOReader TW** 會自動略過不衝突。
 - 停用或刪除資料夾重啟後會安全退回英文鍵盤，選字紀錄不會遺失。
 
+## 🧭 KOReader TW 繁中閱讀外掛家族
+
+| 專案 | 特色 |
+| --- | --- |
+| **[KOReader TW](https://github.com/aminztw/koreader-tw)** | 繁中直排、彩機優化、預載以下四支外掛 |
+| **[開卷文獻庫](https://github.com/aminztw/kaijuan.koplugin)** | 連 Wi-Fi 逛台灣公開書庫與自家 OPDS，一鍵排成離線電子書 |
+| **[隨身辭典](https://github.com/aminztw/pocketdictionary.koplugin)** | 教育部四部辭典、直排萌典、繁簡互通與原生書櫃同步 |
+| **[繁中字型管理](https://github.com/aminztw/tcfontman.koplugin)** | 免費開源正文、簡轉繁、全字庫 Ext-B 與注音字型一鍵安裝 |
+| **離線注音鍵盤**（本外掛） | 17 萬筆詞庫大千注音、低閃爍局部更新與即時繁簡切換 |
+
 <a id="致謝與授權"></a>
 ## 🙏 致謝與授權
 
